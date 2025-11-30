@@ -863,3 +863,8 @@ button:focus {
     --color-secondary: #ffff00;
   }
 }
+
+/* Java Beans */
+.brand-link{
+  cursor: pointer;
+}

@@ -758,3 +758,17 @@ console.log(
 `,
   "color: #00FF99; font-family: monospace; font-size: 12px;"
 );
+
+// Add function for brand logo
+document.addEventListener("DOMContentLoaded", onPageLoad);
+  function onPageLoad(){
+    const brandLinks = document.querySelectorAll(".brand-link");
+
+      for(let i = 0; i < brandLinks.length; i++){
+        const el = brandLinks[i];
+        el.addEventListener("click", goToHomePage);
+      }
+  }
+  function goToHomePage(){
+    window.location.href = "index.html";
+  }
