@@ -1,11 +1,11 @@
-// Global variables
+// Globale variabler
 let favorites = [];
 let orderItems = {};
 let tableNumber = null;
 let totalPrice = 0;
 let isInitialized = false;
 
-// Coffee array with 8 products matching the design
+// De 6 produktene
 const coffeeMenu = [
   {
     id: 1,
@@ -59,7 +59,7 @@ const coffeeMenu = [
   },
 ];
 
-// Team members array
+// Medlemmer/ansatte
 const teamMembers = [
   {
     name: "Alice Koder",
@@ -83,16 +83,16 @@ const teamMembers = [
   },
 ];
 
-// DOM Content Loaded - Initialize page-specific functionality
+// DOM-innhold lastet
 document.addEventListener("DOMContentLoaded", function () {
-  // Prevent multiple initializations
+  // Forhindre flere initialiseringer
   if (isInitialized) return;
   isInitialized = true;
 
-  // Mobile navigation
+  // Mobilnavigasjon
   initializeMobileNav();
 
-  // Page-specific initialization
+  // Sidespesifikk initialisering
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
   switch (currentPage) {
@@ -123,7 +123,7 @@ function initializeMobileNav() {
       navMenu.classList.toggle("active");
     });
 
-    // Close menu when clicking on nav links
+    // Lukk meny når du klikker på navigasjonslenker
     document.querySelectorAll(".nav-link").forEach((link) => {
       link.addEventListener("click", function () {
         hamburger.classList.remove("active");
@@ -133,13 +133,38 @@ function initializeMobileNav() {
   }
 }
 
-// HOME PAGE FUNCTIONALITY
+// HJEMMESIDE FUNKSJONALITET
 function initializeHomePage() {
+  initializeCarousel();
   initializeEasterEgg();
   initializeTypewriterEffect();
 }
 
-// Easter Egg - Konami Code + Click Combination
+// Karusell-funksjonalitet
+function initializeCarousel() {
+  const images = document.querySelectorAll("#carousel img");
+  if (images.length === 0) return; // Ingen bilder funnet
+
+  let current = 0;
+
+  function showImage(index) {
+    images.forEach((img) => img.classList.remove("active"));
+    if (images[index]) {
+      images[index].classList.add("active");
+    }
+  }
+
+  function nextImage() {
+    current = (current + 1) % images.length;
+    showImage(current);
+  }
+
+  // Start karusellen
+  showImage(0);
+  setInterval(nextImage, 3000);
+}
+
+// Påskeegg - Konami-kode + Klikk-kombinasjon
 function initializeEasterEgg() {
   let konamiCode = [];
   const konamiSequence = [
@@ -158,7 +183,7 @@ function initializeEasterEgg() {
   let clickCount = 0;
   let isKonamiActive = false;
 
-  // Konami code listener
+  // Konami-kode lytter
   document.addEventListener("keydown", function (e) {
     konamiCode.push(e.code);
 
@@ -172,7 +197,7 @@ function initializeEasterEgg() {
     }
   });
 
-  // Click listener for coffee cup image
+  // Klikk-lytter for kaffe-kopp bilde
   const heroImage = document.querySelector(".hero-image img");
   if (heroImage) {
     heroImage.addEventListener("click", function () {
@@ -209,7 +234,7 @@ function showEasterEggHint() {
     }
   }, 4000);
 
-  // Add CSS animation
+  // Legg til CSS-animasjon
   const style = document.createElement("style");
   style.textContent = `
         @keyframes fadeInOut {
@@ -221,10 +246,10 @@ function showEasterEggHint() {
 }
 
 function activateEasterEgg() {
-  // Create Matrix rain effect
+  // Lag Matrix-regn effekt
   createMatrixRain();
 
-  // Change all text to programming themed
+  // Endre all tekst til programmeringstema
   const heroTitle = document.querySelector(".hero-title");
   const heroDescription = document.querySelector(".hero-description");
   const heroTagline = document.querySelector(".hero-tagline");
@@ -254,17 +279,17 @@ function activateEasterEgg() {
         `;
   }
 
-  // Play celebration sound (if audio is available)
+  // Spill feiringslyd (hvis lyd er tilgjengelig)
   playEasterEggSound();
 
-  // Show special message
+  // Vis spesiell melding etter en kort forsinkelse
   setTimeout(() => {
     alert(
-      "🎉 Easter Egg Activated! 🎉\n\nYou found the secret developer mode!\nEnjoy your complimentary virtual coffee ☕\n\n// Achievement unlocked: True Java Master"
+      "🎉 Påskeegg aktivert! 🎉\n\nDu fant den hemmelige utviklermodusen!\nNyt din gratis virtuelle kaffe ☕\n\n// Prestasjon oppnådd: Ekte Java-mester"
     );
   }, 1000);
 
-  // Reset after 10 seconds
+  // Tilbakestill etter 10 sekunder
   setTimeout(() => {
     location.reload();
   }, 10000);
@@ -318,7 +343,7 @@ function createMatrixRain() {
 }
 
 function playEasterEggSound() {
-  // Create audio context for a simple beep
+  // Lag lydkontekst for et enkelt pip
   try {
     const audioContext = new (window.AudioContext ||
       window.webkitAudioContext)();
@@ -338,9 +363,9 @@ function playEasterEggSound() {
   }
 }
 
-// Typewriter effect for homepage
+// Typewriter-effekt for undertittel
 function initializeTypewriterEffect() {
-  const subtitle = document.querySelector(".subtitle");
+  const subtitle = document.querySelector(".hero-title .subtitle");
   if (subtitle) {
     const text = subtitle.textContent;
     subtitle.textContent = "";
@@ -352,7 +377,7 @@ function initializeTypewriterEffect() {
         i++;
         setTimeout(typeWriter, 100);
       } else {
-        // Blink cursor for a bit then remove it
+        // Blink med markøren litt, og fjern den deretter
         let blinkCount = 0;
         const blinkInterval = setInterval(() => {
           if (blinkCount % 2 === 0) {
@@ -373,9 +398,9 @@ function initializeTypewriterEffect() {
   }
 }
 
-// MENU PAGE FUNCTIONALITY
+// MENY SIDE FUNKSJONALITET
 function initializeMenuPage() {
-  // Load favorites first, then generate menu
+  // Last inn favoritter først, deretter generer meny
   loadFavorites();
   generateCoffeeMenu();
 }
@@ -386,7 +411,7 @@ function generateCoffeeMenu() {
 
   if (coffeeGrid.children.length > 0) return;
 
-  // Add loading state
+  // Legg til lastetilstand
   coffeeGrid.classList.add("loading");
   coffeeGrid.innerHTML = "";
 
@@ -413,7 +438,7 @@ function generateCoffeeMenu() {
     coffeeGrid.appendChild(coffeeCard);
   });
 
-  // Remove loading state after generation
+  // Fjern lastetilstand etter generering
   setTimeout(() => {
     coffeeGrid.classList.remove("loading");
   }, 100);
@@ -424,12 +449,12 @@ function toggleFavorite(coffeeId) {
   const favBtn = document.getElementById(`fav-${coffeeId}`);
 
   if (favorites.includes(coffeeId)) {
-    // Remove from favorites
+    // Fjern fra favoritter
     favorites = favorites.filter((id) => id !== coffeeId);
     favBtn.textContent = "🤍";
     alert(`${coffee.name} fjernet fra favoritter 💔`);
   } else {
-    // Add to favorites
+    // Legg til i favoritter
     favorites.push(coffeeId);
     favBtn.textContent = "❤️";
     alert(`${coffee.name} lagt til i favoritter! ❤️`);
@@ -475,8 +500,7 @@ function loadOrder() {
     orderItems = JSON.parse(saved);
   }
 }
-
-// ORDER PAGE FUNCTIONALITY
+// BESTILLINGSIDE FUNKSJONALITET
 function initializeOrderPage() {
   loadOrder();
   generateOrderForm();
@@ -556,7 +580,7 @@ function updateTotalPrice() {
 }
 
 function setupOrderControls() {
-  // Table number button
+  // Bordnummer knapp
   const tableBtn = document.getElementById("tableNumberBtn");
   if (tableBtn) {
     tableBtn.addEventListener("click", function () {
@@ -569,7 +593,7 @@ function setupOrderControls() {
     });
   }
 
-  // Clear order button
+  // Tøm bestilling knapp
   const clearBtn = document.getElementById("clearOrderBtn");
   if (clearBtn) {
     clearBtn.addEventListener("click", function () {
@@ -585,7 +609,7 @@ function setupOrderControls() {
     });
   }
 
-  // Order form submission
+  // Bestillingsskjema innsending
   const orderForm = document.getElementById("orderForm");
   if (orderForm) {
     orderForm.addEventListener("submit", function (e) {
@@ -596,7 +620,7 @@ function setupOrderControls() {
         return;
       }
 
-      // Save order details for thank you page
+      // Lagre bestillingsdetaljer for takk-siden
       const orderDetails = {
         items: orderItems,
         total: totalPrice,
@@ -609,13 +633,13 @@ function setupOrderControls() {
 
       localStorage.setItem("lastOrder", JSON.stringify(orderDetails));
 
-      // Redirect to thank you page
+      // Omdiriger til takk-siden
       window.location.href = "thankyou.html";
     });
   }
 }
 
-// THANK YOU PAGE FUNCTIONALITY
+// TAKKESIDE FUNKSJONALITET
 function initializeThankYouPage() {
   generateTeamMembers();
   setupContactModal();
@@ -627,7 +651,7 @@ function generateTeamMembers() {
 
   teamGrid.innerHTML = "";
 
-  // Use for loop as required
+  // Bruk for-løkke som krevd
   for (let i = 0; i < teamMembers.length; i++) {
     const member = teamMembers[i];
     const memberDiv = document.createElement("div");
@@ -652,7 +676,7 @@ function openContactModal(name, email) {
     memberNameSpan.textContent = name;
     modal.style.display = "block";
 
-    // Store email for form submission
+    // Lagre e-post for skjema innsending
     modal.dataset.memberEmail = email;
   }
 }
@@ -688,9 +712,9 @@ function setupContactModal() {
   }
 }
 
-// Utility functions for accessibility
+// Verktøyfunksjoner for tilgjengelighet
 document.addEventListener("keydown", function (e) {
-  // Escape key closes modals
+  // Escape-tasten lukker modaler
   if (e.key === "Escape") {
     const modal = document.getElementById("contactModal");
     if (modal && modal.style.display === "block") {
@@ -699,7 +723,7 @@ document.addEventListener("keydown", function (e) {
   }
 });
 
-// Add smooth scrolling for internal links
+// Legg til jevn rulling for interne lenker
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener("click", function (e) {
     e.preventDefault();
@@ -712,12 +736,12 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   });
 });
 
-// Add loading state management
+// Legg til lastetilstandshåndtering
 window.addEventListener("load", function () {
   document.body.classList.add("loaded");
 });
 
-// Console easter egg message
+// Konsoll påskeegg melding
 console.log(
   `
 %c
@@ -726,11 +750,11 @@ console.log(
      ║    // der kode møter kaffe    ║
      ╚═══════════════════════════════╝
 
-     🔍 Looking for easter eggs? 
-     Try the Konami code: ↑↑↓↓←→←→BA
-     Then click the coffee cup 3 times!
+     🔍 Leter du etter påskeegg? 
+     Prøv Konami-koden: ↑↑↓↓←→←→BA
+     Klikk deretter på kaffekoppen 3 ganger!
      
-     ☕ Happy coding!
+     ☕ God koding!
 `,
   "color: #00FF99; font-family: monospace; font-size: 12px;"
 );
